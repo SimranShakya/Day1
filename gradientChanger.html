@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <style>
+    body {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      line-height: 50px;
+    }
+
+    button {
+      background-color: black;
+      color: blanchedalmond;
+      height: 70px;
+      width: 150px;
+      border-radius: 10px;
+      font-size: 25px;
+      box-shadow: 10px 10px;
+      margin: 10px;
+    }
+
+    .display-Window {
+      padding: 20px 30px;
+      margin-top: 30px;
+      min-width: 350px;
+
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.5;
+      word-break: break-word;
+
+
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+
+      border-left: 8px solid white;
+
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <button class="btn1">#abse34</button>
+    <button class="btn2">#erth65</button>
+  </div>
+
+  <div class="display-Window">
+
+  </div>
+  <script>
+    let btn1 = document.querySelector(".btn1");
+    let btn2 = document.querySelector(".btn2");
+    let body = document.querySelectorAll("body");
+    let windowDisplay = document.querySelector(".display-Window");
+
+    let firstColour = "#000000";
+    let secondColour = "#ffffff";
+
+    function ColourChanger() {
+      let hexCodes = "0123456789ABCDE";
+      let colour = "#";
+      for (i = 0; i < 6; i++) {
+        const randomIndex = Math.floor(Math.random() * hexCodes.length);
+        const randomNumber = hexCodes[randomIndex];
+        colour = colour + randomNumber;
+      }
+      //console.log(colour);
+      return colour;
+    }
+
+    function gradientColour() {
+      let gradientValue = `linear-gradient(to right, ${firstColour}, ${secondColour})`;
+      document.body.style.background = gradientValue;
+      windowDisplay.innerText = gradientValue;
+
+    }
+    function handleColourChangerofBtnOne() {
+      firstColour = ColourChanger();
+      btn1.innerText = firstColour;
+      gradientColour();
+      return firstColour;
+    }
+
+    function handleColourChangerofBtnTwo() {
+      secondColour = ColourChanger();
+      btn2.innerText = secondColour;
+      gradientColour();
+      return secondColour;
+    }
+
+    btn1.addEventListener('click', handleColourChangerofBtnOne)
+    btn2.addEventListener('click', handleColourChangerofBtnTwo)
+
+  </script>
+</body>
+
+</html>
